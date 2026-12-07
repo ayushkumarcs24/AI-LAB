@@ -1,0 +1,55 @@
+=======================================================
+Name : Ayush Kumar
+USN  : 1WA24CS074
+Experiment: FOL - Resolution
+=======================================================
+
+Query : Likes(John, Peanuts)
+
+Knowledge base in CNF (with negated query):
+  C1 : ~Food(x) OR Likes(John, x)
+  C2 : Food(Apple)
+  C3 : Food(Vegetables)
+  C4 : ~Eats(y, z) OR Killed(y) OR Food(z)
+  C5 : Eats(Anil, Peanuts)
+  C6 : Alive(Anil)
+  C7 : ~Eats(Anil, w) OR Eats(Harry, w)
+  C8 : ~Alive(g) OR ~Killed(g)
+  C9 : Killed(k) OR Alive(k)
+  C10: ~Likes(John, Peanuts)
+
+Resolution process:
+
+ 1) Resolve C10 and C1
+    ~Likes(John, Peanuts)
+    ~Food(x) OR Likes(John, x)
+    Substitution : {'x': 'Peanuts'}
+    Resolvent    : ~Food(Peanuts)
+
+ 2) Resolve Step1 and C4
+    ~Food(Peanuts)
+    ~Eats(y, z) OR Killed(y) OR Food(z)
+    Substitution : {'z': 'Peanuts'}
+    Resolvent    : ~Eats(y, Peanuts) OR Killed(y)
+
+ 3) Resolve Step2 and C5
+    ~Eats(y, Peanuts) OR Killed(y)
+    Eats(Anil, Peanuts)
+    Substitution : {'y': 'Anil'}
+    Resolvent    : Killed(Anil)
+
+ 4) Resolve Step3 and C8
+    Killed(Anil)
+    ~Alive(g) OR ~Killed(g)
+    Substitution : {'g': 'Anil'}
+    Resolvent    : ~Alive(Anil)
+
+ 5) Resolve Step4 and C6
+    ~Alive(Anil)
+    Alive(Anil)
+    Substitution : {}
+    Resolvent    : {}  (empty clause)
+
+Empty clause derived -> contradiction.
+Conclusion proved: Likes(John, Peanuts)  (John likes peanuts)
+=======================================================
